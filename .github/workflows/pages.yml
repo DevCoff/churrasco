@@ -1,0 +1,53 @@
+name: Publicar página de resultados
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar PHP
+        run: |
+          if ! command -v php >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y php-cli
+          fi
+          php -v
+      - name: Verificar e gerar o HTML
+        run: |
+          php -l dados.php
+          php -l index.php
+          php -l exportar.php
+          php -l teste.php
+          php teste.php exemplo
+          php teste.php formulario
+          php teste.php alterado
+          php teste.php invalido
+          mkdir -p public
+          php exportar.php > public/index.html
+          cp style.css public/
+          cp -r img public/
+          touch public/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4
