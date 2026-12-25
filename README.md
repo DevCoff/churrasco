@@ -72,12 +72,3 @@ php teste.php invalido
 No Windows, caso o PHP do XAMPP não esteja no PATH, utilize `C:\xampp\php\php.exe` em vez de `php`.
 
 Esses testes também são executados antes da publicação pelo GitHub Actions.
-
-## Entrega
-
-1. Grave o programa funcionando (abra o formulário, altere uma escolha, calcule e mostre a lista final).
-2. Envie o vídeo para um serviço que permita compartilhamento por link.
-3. No documento da atividade, preencha os links do repositório, da página e do vídeo.
-4. Anexe o código-fonte conforme o formato aceito pelo portal.
-
-A versão local e a publicada usarão apenas dados fictícios.
