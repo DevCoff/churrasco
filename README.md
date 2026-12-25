@@ -1,74 +1,42 @@
-# Churrasco Steylon Tiago Silva
+# Churrasco
 
-Atividade prática final do curso PHP com MySQL - RD.
+Projeto desenvolvido para a atividade prática final do curso PHP com MySQL - RD.
 
-O programa permite alterar uma lista de 30 convidados (adultos ou crianças), selecionar de 10 a 20 produtos e calcular as quantidades de alimentos e bebidas para comprar. As porções são estimativas por pessoa, definidas no arquivo dados.php. A lista inicial contém nomes fictícios.
-
-## Como executar no Windows com XAMPP
-
-1. Extraia os arquivos, mantendo a pasta img.
-2. Coloque a pasta do projeto com o nome `churrasco` em `C:\xampp\htdocs\churrasco`.
-3. Abra o XAMPP Control Panel e inicie o Apache.
-4. No navegador, acesse `http://localhost/churrasco/` (se o Apache estiver em outra porta, informe-a no endereço).
-5. Escolha os produtos, altere os convidados se desejar e clique em **Calcular lista de compras**.
-
-Não abra o index.php diretamente como arquivo: ele precisa ser executado pelo servidor PHP. O MySQL não é necessário nesta atividade.
-
-Alternativa com PHP instalado: dentro da pasta do projeto, execute `php -S localhost:8000` e acesse `http://localhost:8000`.
+A ideia do programa é facilitar a organização de um churrasco para 30 pessoas. É possível editar os convidados, informar quem é adulto ou criança e escolher os produtos que serão comprados.
 
 ## Como funciona
 
-- `dados.php`: catálogo com 20 produtos, porções e 30 convidados.
-- `index.php`: formulário, validação, cálculo, resultado em HTML.
-- `style.css`: aparência e versão para impressão.
-- `img/churrasco.png`: imagens ilustrativas.
-- `exportar.php`: gera o HTML de exemplo para o GitHub Pages.
-- `teste.php`: verifica quatro situações do programa.
+- Lista de 30 convidados com nomes fictícios.
+- Seleção de 10 a 20 produtos, incluindo alimentos e bebidas.
+- Cálculo das quantidades com base nas porções de adultos e crianças.
+- Lista de compras com os totais em quilos e litros.
 
-Para cada item:
+O cálculo de cada produto é feito multiplicando a porção de adulto pelo número de adultos e a porção de criança pelo número de crianças, somando os dois valores. As quantidades são estimativas.
 
-`Quantidade = porção de adulto × número de adultos + porção de criança × número de crianças`.
+## Como executar
 
-A compra aparece em kg ou litros, conforme o produto. O cálculo não arredonda para pacotes; faça esse ajuste conforme a embalagem disponível. As porções são estimativas próprias para o exemplo, não uma recomendação técnica de alimentação.
+1. Coloque a pasta do projeto em `C:\xampp\htdocs\churrasco`.
+2. Inicie o Apache no XAMPP.
+3. Acesse [http://localhost/churrasco/](http://localhost/churrasco/).
+4. Edite os convidados, selecione os produtos e clique em **Calcular lista de compras**.
 
-### Exemplo inicial
+Não é necessário utilizar um banco de dados.
 
-20 adultos, 10 crianças, 12 produtos selecionados.
+## Arquivos do projeto
 
-- Sólidos: 17,25 kg.
-- Líquidos: 27 L.
-- Por adulto: 690 g e 950 ml.
-- Por criança: 345 g e 800 ml.
+| Arquivo | Função |
+| --- | --- |
+| `dados.php` | Lista de produtos, convidados e porções. |
+| `index.php` | Formulário, validação e cálculo das quantidades. |
+| `style.css` | Estilização da página. |
+| `img/` | Imagens utilizadas no site. |
+| `exportar.php` | Geração da página HTML para publicação. |
+| `teste.php` | Testes do programa. |
 
-## Como publicar no GitHub Pages
+## GitHub Pages
 
-O GitHub Pages não executa PHP. O fluxo incluído usa o PHP no GitHub Actions para gerar uma página HTML estática com a lista inicial e publica essa página. O formulário interativo funciona com um servidor PHP, como o XAMPP. O código continua disponível no repositório.
+Como o GitHub Pages não executa PHP diretamente, o GitHub Actions gera uma página HTML com o resultado do exemplo inicial. Para alterar os convidados e realizar novos cálculos, execute o projeto em um servidor PHP, como o XAMPP.
 
-1. Crie um repositório no GitHub, por exemplo `churrasco`.
-2. Envie o conteúdo desta pasta para a raiz da branch `main`, incluindo a pasta oculta `.github/workflows`. O arquivo `index.php` deve ficar diretamente na raiz.
-3. Em **Settings > Pages > Build and deployment > Source**, selecione **GitHub Actions**.
-4. Abra a aba **Actions**, selecione o fluxo **Publicar página de resultados** e execute-o manualmente se necessário.
-5. Após o fluxo concluir com sucesso, copie a URL exibida na aba Pages. O formato costuma ser `https://SEU-USUARIO.github.io/churrasco/`.
+## Autor
 
-A página publicada mostra somente os dados de exemplo, gerados pelo PHP, sem formulário ou cálculo ao vivo. Para demonstrar o formulário e os cálculos em funcionamento ao professor, use o XAMPP e grave o vídeo. Caso o professor exija o formulário funcional por um link público, será necessária uma hospedagem compatível com PHP.
-
-**Privacidade:** o projeto usa nomes fictícios e não contém CPF. Não coloque o documento acadêmico com CPF em repositório público.
-
-## Testes
-
-Se tiver o PHP no PATH, execute:
-
-```bash
-php -l dados.php
-php -l index.php
-php -l exportar.php
-php -l teste.php
-php teste.php exemplo
-php teste.php formulario
-php teste.php alterado
-php teste.php invalido
-```
-
-No Windows, caso o PHP do XAMPP não esteja no PATH, utilize `C:\xampp\php\php.exe` em vez de `php`.
-
-Esses testes também são executados antes da publicação pelo GitHub Actions.
+Steylon Tiago Silva
